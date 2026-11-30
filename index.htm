@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mantra Garden — Chakra Guardian</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:#080d20;
+ transition:background 2s;
+}
+
+body.red{
+ background:#350817;
+}
+
+body.gold{
+ background:#332000;
+}
+
+header{
+ text-align:center;
+ padding:20px 10px 12px;
+}
+
+h1{
+ margin:0;
+ font-size:clamp(25px,5vw,36px);
+ color:#d8b5ff;
+ text-shadow:0 0 20px #a86aff;
+}
+
+header p{
+ color:#c0c8ef;
+ font-size:14px;
+}
+
+.container{
+ max-width:900px;
+ margin:auto;
+ padding:10px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-bottom:12px;
+}
+
+.stat{
+ background:#151c3b;
+ border:1px solid #6754a8;
+ border-radius:15px;
+ padding:12px;
+ text-align:center;
+}
+
+.stat small{
+ color:#b9c1ed;
+ font-size:11px;
+}
+
+.stat strong{
+ display:block;
+ font-size:22px;
+ margin-top:5px;
+}
+
+.garden{
+ position:relative;
+ height:400px;
+ overflow:hidden;
+ border:2px solid #8068c5;
+ border-radius:25px;
+ background:radial-gradient(circle,#315a67,#142d42 65%,#0a142c);
+ transition:background 2s,border-color 2s;
+}
+
+.garden.red{
+ background:radial-gradient(circle,#b21e35,#671126 60%,#290817);
+ border-color:#ff536b;
+}
+
+.garden.gold{
+ background:radial-gradient(circle,#fff2a8,#d99b20 45%,#6f430b);
+ border-color:#ffe77b;
+ box-shadow:0 0 40px #ffcf4d88;
+}
+
+.garden:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ opacity:.3;
+ background-image:
+ radial-gradient(circle at 20% 30%,white 1px,transparent 2px),
+ radial-gradient(circle at 80% 60%,white 1px,transparent 2px),
+ radial-gradient(circle at 60% 20%,white 1px,transparent 2px);
+ background-size:90px 90px;
+}
+
+.mandala{
+ position:absolute;
+ width:260px;
+ height:260px;
+ left:50%;
+ top:48%;
+ transform:translate(-50%,-50%);
+ border:2px solid #b9fff966;
+ border-radius:50%;
+ animation:rotate 30s linear infinite;
+ transition:border-color 2s,filter 2s;
+}
+
+.mandala:before,.mandala:after{
+ content:"";
+ position:absolute;
+ inset:25px;
+ border:1px solid #b9fff966;
+ border-radius:50%;
+ transform:rotate(45deg);
+}
+
+.mandala:after{
+ inset:50px;
+ transform:rotate(90deg);
+}
+
+.garden.gold .mandala{
+ border-color:#fff2a8;
+ filter:drop-shadow(0 0 20px gold);
+}
+
+@keyframes rotate{
+ to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+
+.sun{
+ position:absolute;
+ width:125px;
+ height:125px;
+ left:50%;
+ top:48%;
+ transform:translate(-50%,-50%);
+ border-radius:50%;
+ background:radial-gradient(circle,#fff8d9,#b8fff0 50%,#70bfff);
+ box-shadow:0 0 45px #a5fff0;
+ animation:sunPulse 3s infinite;
+ transition:background 2s,box-shadow 2s;
+}
+
+.garden.red .sun{
+ background:radial-gradient(circle,#ffb2b2,#ff4a5e 60%,#a8002d);
+ box-shadow:0 0 50px #ff234f;
+}
+
+.garden.gold .sun{
+ background:radial-gradient(circle,#fffde0,#ffe15b 55%,#ff9d18);
+ box-shadow:0 0 90px #ffdc4d;
+}
+
+@keyframes sunPulse{
+ 50%{transform:translate(-50%,-50%) scale(1.1)}
+}
+
+.stress{
+ position:absolute;
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:radial-gradient(circle at 30% 25%,#ffb7b7,#ff315b 60%,#8d0b35);
+ box-shadow:0 0 22px #ff315b;
+ color:#590c2b;
+ font-size:26px;
+ z-index:3;
+ animation:stressPulse 1s infinite alternate;
+}
+
+@keyframes stressPulse{
+ to{transform:scale(1.15);box-shadow:0 0 35px #ff315b}
+}
+
+.stress.destroyed{
+ animation:destroy .4s forwards;
+}
+
+@keyframes destroy{
+ to{transform:scale(2);opacity:0}
+}
+
+.chakra{
+ position:absolute;
+ left:50%;
+ top:48%;
+ transform:translate(-50%,-50%);
+ width:35px;
+ height:35px;
+ border-radius:50%;
+ border:3px solid white;
+ opacity:0;
+ z-index:4;
+}
+
+.chakra.active{
+ animation:chakraFlash 1.2s forwards;
+}
+
+@keyframes chakraFlash{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+ 40%{opacity:1;transform:translate(-50%,-50%) scale(2)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(4)}
+}
+
+.quiz{
+ background:#151c3b;
+ border:1px solid #7662c6;
+ border-radius:18px;
+ padding:16px;
+ margin-top:14px;
+}
+
+.quiz h2{
+ margin:0 0 12px;
+ font-size:19px;
+ color:#e5caff;
+}
+
+.answers{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+}
+
+.answer{
+ border:1px solid #6559a8;
+ border-radius:12px;
+ padding:13px;
+ background:#252952;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.answer:hover{
+ background:#41417a;
+}
+
+.answer:disabled{
+ opacity:.5;
+}
+
+#quizMessage{
+ text-align:center;
+ min-height:25px;
+ margin-top:10px;
+ font-weight:bold;
+}
+
+.correct{color:#75ffc4}
+.wrong{color:#ff8b9d}
+
+.mantraBox{
+ margin-top:14px;
+ padding:18px;
+ text-align:center;
+ border-radius:18px;
+ background:#151c3b;
+ border:1px solid #7662c6;
+}
+
+.mantraBox h2{
+ color:#e8caff;
+ margin:0 0 10px;
+}
+
+.mantraDisplay{
+ min-height:45px;
+ font-size:27px;
+ font-weight:900;
+ color:#c7fff1;
+ text-shadow:0 0 15px #80fff0;
+}
+
+.chantBtn,.godBtn{
+ width:100%;
+ border:0;
+ border-radius:15px;
+ padding:16px;
+ margin-top:12px;
+ font-size:17px;
+ font-weight:900;
+ cursor:pointer;
+}
+
+.chantBtn{
+ background:linear-gradient(90deg,#9cf7e8,#b7c9ff);
+ color:#101c3a;
+ box-shadow:0 5px 0 #426e87;
+}
+
+.chantBtn:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+}
+
+.godBtn{
+ background:linear-gradient(90deg,#ffd85e,#fff2ad,#ffb82e);
+ color:#432800;
+ box-shadow:0 0 25px #ffca4d88;
+ animation:goldPulse 1s infinite alternate;
+}
+
+.godBtn:disabled{
+ opacity:.35;
+ animation:none;
+ cursor:not-allowed;
+}
+
+@keyframes goldPulse{
+ to{filter:brightness(1.2);transform:translateY(-2px)}
+}
+
+.meterBox{
+ margin-top:14px;
+ padding:15px;
+ background:#151c3b;
+ border-radius:15px;
+}
+
+.meterTitle{
+ display:flex;
+ justify-content:space-between;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:8px;
+}
+
+.track{
+ height:15px;
+ border-radius:20px;
+ background:#070b1b;
+ overflow:hidden;
+ margin-bottom:13px;
+}
+
+.fill{
+ height:100%;
+ width:0%;
+ border-radius:20px;
+ transition:width .5s;
+}
+
+.stressFill{
+ background:linear-gradient(90deg,#ff4c66,#ff9b58);
+}
+
+.mantraFill{
+ background:linear-gradient(90deg,#9d83ff,#ff9fe5,#ffdc72);
+}
+
+.message{
+ min-height:40px;
+ padding:12px 4px;
+ text-align:center;
+ color:#d5d9ff;
+ font-weight:bold;
+}
+
+.overlay{
+ position:absolute;
+ inset:0;
+ z-index:10;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:#080d20eF;
+ text-align:center;
+}
+
+.overlayBox{
+ max-width:380px;
+ padding:25px;
+ border-radius:22px;
+ border:1px solid #a18be7;
+ background:#211e4a;
+}
+
+.overlayBox h2{
+ color:#e8caff;
+ font-size:27px;
+}
+
+.overlayBox p{
+ color:#d0d3f8;
+ line-height:1.6;
+}
+
+.startBtn{
+ border:0;
+ border-radius:12px;
+ padding:14px 22px;
+ background:#d3a8ff;
+ color:#24133d;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.hidden{display:none}
+
+@media(max-width:500px){
+ .garden{height:350px}
+ .mandala{width:220px;height:220px}
+ .stats strong{font-size:18px}
+ .answers{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌸 MANTRA GARDEN</h1>
+<p>Answer. Chant. Calm the storm. Master the chakras.</p>
+</header>
+
+<div class="container">
+
+<div class="stats">
+ <div class="stat">
+  <small>MISSION</small>
+  <strong id="mission">1</strong>
+ </div>
+ <div class="stat">
+  <small>MANTRAS</small>
+  <strong id="mantraCount">0 / 4</strong>
+ </div>
+ <div class="stat">
+  <small>GARDEN STATE</small>
+  <strong id="state">CALM</strong>
+ </div>
+</div>
+
+<div class="garden" id="garden">
+
+ <div class="mandala"></div>
+ <div class="sun"></div>
+
+ <div class="chakra" id="chakra"></div>
+
+ <div class="overlay" id="overlay">
+  <div class="overlayBox">
+   <h2 id="overlayTitle">Mantra Garden</h2>
+   <p id="overlayText">
+    Answer questions to earn mantras.
+    Chant 4 mantras to unlock God Mode.
+    The stress storm will slowly attack your garden.
+    Master all chakras to transform the garden into gold!
+   </p>
+   <button class="startBtn" id="startBtn">BEGIN MISSION ▶</button>
+  </div>
+ </div>
+
+</div>
+
+<div class="quiz">
+ <h2 id="question">Answer the question to earn a mantra</h2>
+ <div class="answers" id="answers"></div>
+ <div id="quizMessage"></div>
+</div>
+
+<div class="mantraBox">
+ <h2>✨ Your Earned Mantra</h2>
+ <div class="mantraDisplay" id="mantraDisplay">---</div>
+ <button class="chantBtn" id="chantBtn" disabled>🔔 CHANT MANTRA</button>
+</div>
+
+<div class="meterBox">
+ <div class="meterTitle">
+  <span>🌪️ STRESS ATTACK</span>
+  <span id="stressText">0%</span>
+ </div>
+ <div class="track">
+  <div class="fill stressFill" id="stressFill"></div>
+ </div>
+
+ <div class="meterTitle">
+  <span>🕉️ MANTRA POWER</span>
+  <span id="powerText">0 / 4</span>
+ </div>
+ <div class="track">
+  <div class="fill mantraFill" id="powerFill"></div>
+ </div>
+</div>
+
+<button class="godBtn" id="godBtn" disabled>
+ 🔒 MASTER ALL CHAKRAS
+</button>
+
+<div class="message" id="message">
+ Answer correctly to receive your first mantra.
+</div>
+
+</div>
+
+<script>
+const garden=document.getElementById("garden");
+const overlay=document.getElementById("overlay");
+const questionEl=document.getElementById("question");
+const answersEl=document.getElementById("answers");
+const quizMessage=document.getElementById("quizMessage");
+const mantraDisplay=document.getElementById("mantraDisplay");
+const chantBtn=document.getElementById("chantBtn");
+const godBtn=document.getElementById("godBtn");
+const message=document.getElementById("message");
+
+const questions=[
+ {
+  q:"Which practice can help some people relax?",
+  a:["Slow breathing","More worrying","Skipping rest"],
+  c:0,
+  mantra:"SO HUM"
+ },
+ {
+  q:"What does a calm breathing rhythm encourage?",
+  a:["Relaxation","More stress","More noise"],
+  c:0,
+  mantra:"I AM STEADY"
+ },
+ {
+  q:"Which mantra is often used during meditation?",
+  a:["OM","Alarm","Stop"],
+  c:0,
+  mantra:"OM"
+ },
+ {
+  q:"What can help when you feel overwhelmed?",
+  a:["Pause and breathe","Rush more","Ignore all rest"],
+  c:0,
+  mantra:"SO HUM"
+ },
+ {
+  q:"Which action can support emotional wellbeing?",
+  a:["Mindful relaxation","No sleep","Constant worry"],
+  c:0,
+  mantra:"I AM STEADY"
+ },
+ {
+  q:"What is a simple mindfulness practice?",
+  a:["Notice your breathing","Keep multitasking","Avoid every pause"],
+  c:0,
+  mantra:"OM"
+ }
+];
+
+let mission=1;
+let chants=0;
+let stress=0;
+let currentMantra="";
+let playing=false;
+let godMode=false;
+let stressTimer=null;
+let stressAttack=null;
+let questionLocked=false;
+
+function update(){
+ document.getElementById("mission").textContent=mission;
+ document.getElementById("mantraCount").textContent=chants+" / 4";
+ document.getElementById("stressText").textContent=stress+"%";
+ document.getElementById("stressFill").style.width=stress+"%";
+ document.getElementById("powerText").textContent=chants+" / 4";
+ document.getElementById("powerFill").style.width=(chants/4*100)+"%";
+
+ document.getElementById("state").textContent=
+  godMode?"GOD MODE":stress>65?"STORM":stress>30?"TENSE":"CALM";
+
+ godBtn.disabled=chants<4||godMode||!playing;
+ chantBtn.disabled=!currentMantra||!playing;
+}
+
+function getQuestion(){
+ if(!playing||godMode)return;
+
+ questionLocked=false;
+ const q=questions[Math.floor(Math.random()*questions.length)];
+
+ questionEl.textContent="🧠 "+q.q;
+ answersEl.innerHTML="";
+ quizMessage.textContent="";
+ quizMessage.className="";
+
+ q.a.forEach((answer,index)=>{
+  const button=document.createElement("button");
+  button.className="answer";
+  button.textContent=answer;
+
+  button.onclick=()=>{
+   if(questionLocked||!playing)return;
+
+   if(index===q.c){
+    questionLocked=true;
+    currentMantra=q.mantra;
+    mantraDisplay.textContent=currentMantra;
+    quizMessage.textContent="Correct! You earned a mantra! ✨";
+    quizMessage.className="correct";
+    message.textContent="Your mantra is ready. Chant it now!";
+
+    [...answersEl.children].forEach(b=>b.disabled=true);
+    update();
+   }else{
+    quizMessage.textContent="Try again! Choose the answer that supports calm.";
+    quizMessage.className="wrong";
+   }
+  };
+
+  answersEl.appendChild(button);
+ });
+}
+
+function chant(){
+ if(!playing||!currentMantra)return;
+
+ chants++;
+ currentMantra="";
+ mantraDisplay.textContent="✨ "+chants+" / 4 ✨";
+ chantBtn.disabled=true;
+
+ quizMessage.textContent="Mantra chanted! Your garden sends out a calming wave.";
+ quizMessage.className="correct";
+
+ const chakra=document.getElementById("chakra");
+ chakra.classList.remove("active");
+ void chakra.offsetWidth;
+ chakra.classList.add("active");
+
+ message.textContent="A calming wave spreads through the garden.";
+ update();
+
+ if(chants>=4){
+  message.textContent="Four mantras completed! God Mode is unlocked!";
+  godBtn.disabled=false;
+  questionEl.textContent="🌟 You have earned God Mode!";
+  answersEl.innerHTML="";
+  quizMessage.textContent="Click MASTER ALL CHAKRAS to transform the garden.";
+  quizMessage.className="correct";
+ }else{
+  setTimeout(()=>{
+   if(playing)getQuestion();
+  },800);
+ }
+}
+
+function stressStep(){
+ if(!playing||godMode)return;
+
+ stress=Math.min(100,stress+2);
+
+ if(stress>=20)garden.classList.add("red");
+
+ if(stress>=45){
+  garden.style.filter="saturate(1.4)";
+ }
+
+ if(stress>=75){
+  message.textContent="The stress storm is strong! Chant your earned mantra!";
+ }
+
+ if(stress>=100){
+  gameOver();
+ }
+
+ update();
+}
+
+function startMission(){
+ playing=true;
+ godMode=false;
+ chants=0;
+ stress=0;
+ currentMantra="";
+ questionLocked=false;
+
+ garden.classList.remove("red","gold");
+ garden.style.filter="";
+ document.body.classList.remove("red","gold");
+
+ overlay.classList.add("hidden");
+ mantraDisplay.textContent="---";
+ chantBtn.disabled=true;
+ godBtn.disabled=true;
+
+ message.textContent="Answer the question to earn a mantra.";
+ getQuestion();
+ update();
+
+ clearInterval(stressTimer);
+ clearInterval(stressAttack);
+
+ // Stress slowly attacks the garden.
+ stressTimer=setInterval(stressStep,1200);
+}
+
+function activateGodMode(){
+ if(chants<4||!playing)return;
+
+ godMode=true;
+ stress=0;
+ garden.classList.remove("red");
+ garden.classList.add("gold");
+ document.body.classList.remove("red");
+ document.body.classList.add("gold");
+ garden.style.filter="saturate(1.5)";
+
+ // Golden chakra activation sequence.
+ const chakra=document.getElementById("chakra");
+ let flashes=0;
+ const chakraTimer=setInterval(()=>{
+  chakra.classList.remove("active");
+  void chakra.offsetWidth;
+  chakra.classList.add("active");
+  flashes++;
+  if(flashes>=7)clearInterval(chakraTimer);
+ },400);
+
+ clearInterval(stressTimer);
+ clearInterval(stressAttack);
+
+ questionEl.textContent="🌟 ALL CHAKRAS MASTERED!";
+ answersEl.innerHTML="";
+ quizMessage.textContent="GOD MODE ACTIVATED!";
+ quizMessage.className="correct";
+
+ mantraDisplay.textContent="OM ✨ GOLDEN ENERGY ✨";
+ chantBtn.disabled=true;
+ godBtn.disabled=true;
+ godBtn.textContent="🌟 GOD MODE ACTIVATED 🌟";
+
+ message.textContent="The garden has transformed into gold! You completed the mission.";
+
+ update();
+
+ setTimeout(()=>{
+  overlay.classList.remove("hidden");
+  document.getElementById("overlayTitle").textContent="✨ GOD MODE!";
+  document.getElementById("overlayText").textContent=
+   "You mastered all chakras in this game! The garden is glowing gold. Your mantra mission is complete.";
+  document.getElementById("startBtn").textContent="NEXT MISSION ▶";
+ },3000);
+}
+
+function gameOver(){
+ playing=false;
+ clearInterval(stressTimer);
+ clearInterval(stressAttack);
+
+ overlay.classList.remove("hidden");
+ document.getElementById("overlayTitle").textContent="🌪️ STRESS OVERLOAD";
+ document.getElementById("overlayText").textContent=
+  "The stress storm overwhelmed the garden. Try again, answer the questions, and chant your mantras before stress reaches its maximum.";
+ document.getElementById("startBtn").textContent="TRY AGAIN ↻";
+}
+
+document.getElementById("startBtn").onclick=()=>{
+ mission++;
+ startMission();
+};
+
+chantBtn.onclick=chant;
+godBtn.onclick=activateGodMode;
+
+update();
+</script>
+
+</body>
+</html>
